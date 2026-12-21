@@ -249,7 +249,7 @@ export function buildClaudeWorktreePolicy(
       `worktree path ${JSON.stringify(resolved)} contains glob, traversal, or delimiter characters that cannot be safely scoped in --allowedTools`,
     );
   }
-  const norm = forwardSlashes(resolved);
+  const norm = forwardSlashes(resolved).replace(/^([A-Za-z]):\//, (_m, drive: string) => `/${drive.toLowerCase()}/`);
   const fileScope = norm.startsWith('/') ? `/${norm}/**` : `//${norm}/**`;
   const scopedFileTools = [
     `Read(${fileScope})`,
